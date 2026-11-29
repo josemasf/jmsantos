@@ -2,9 +2,20 @@
 
 ## Objetivo y frecuencia
 
-La newsletter de josemariasantos.com, **«Lo que aprendo construyendo software»**, se prepara cada 14 días, independientemente de la publicación semanal del blog. Comparte experiencias y aprendizajes sobre ingeniería de software, arquitectura, calidad, inteligencia artificial, producto y cultura de equipos. Incluye artículos publicados en los **14 días anteriores** (inicio incluido y fecha de edición excluida), hasta dos **candidatos** de próximos artículos, una reflexión útil revisada por el autor y publicidad **solo propia o aprobada expresamente**. Nada de recomendaciones publicitarias automáticas de Kit.
+La newsletter de josemariasantos.com, **«Lo que aprendo construyendo software»**, se prepara cada 14 días, independientemente de la publicación semanal del blog. Comparte experiencias y aprendizajes sobre ingeniería de software, arquitectura, calidad, inteligencia artificial, producto y cultura de equipos. Incluye artículos publicados en los **14 días anteriores** (inicio incluido y fecha de edición excluida), novedades del sector pertinentes y verificadas, una reflexión útil revisada por el autor y publicidad **solo propia o aprobada expresamente**. Conserva hasta dos **candidatos** de próximos artículos como propuestas internas. Nada de recomendaciones publicitarias automáticas de Kit.
 
 El calendario de preparación comienza el **lunes 2 de noviembre de 2026** y continúa cada 14 días. Es solo la **preparación de un borrador**, no una cadencia de envíos automática. Modificar el ancla junto con el workflow si se cambia el día.
+
+## Almacenamiento y fuente de verdad
+
+- `newsletters/drafts/YYYY-MM-DD.md`: fuente editorial versionada, con fecha de edición, asunto, preheader y cuerpo delimitado para Kit. Solo contenido apto para el repositorio público; estados de revisión, decisiones, candidatos y notas de investigación se guardan aparte. Un borrador programado en Kit permanece aquí hasta confirmar el envío.
+- `../jmsantos-newsletter-private/YYYY-MM-DD.md`: notas privadas locales, fuera del checkout. El generador usa esta carpeta hermana por defecto; `NEWSLETTER_PRIVATE_DIR` o `--notes-output` permiten elegir otra ubicación externa. No está versionada ni tiene copia remota automática: conservarla en un respaldo privado propio.
+- Kit: fuente de verdad de la plantilla, destinatarios, programación y estado de envío. Guardar el ID del Broadcast en las notas privadas. Mover archivos no modifica ni sincroniza Kit.
+- `newsletters/sent/YYYY-MM-DD.md`: texto final enviado, con ID de Broadcast y fecha real de envío. Archivar solo tras comprobar el estado completado y que el cuerpo coincide con Kit; conservarlo sin reescribirlo como borrador. Las campañas canceladas no pertenecen a este archivo.
+
+Los documentos editoriales conservan los marcadores `INICIO DEL CUERPO EDITORIAL` y `FIN DEL CUERPO EDITORIAL`: el cliente de Kit convierte solo ese cuerpo. El estado pendiente/aprobado vive en las notas privadas, no se deduce de la existencia de un archivo. Los andamiajes generados aún requieren redacción y revisión antes de enviarse a Kit.
+
+Al migrar los antiguos archivos de la raíz, se separaron sus notas y se conservaron copias completas en `../jmsantos-newsletter-private/migration-2026-11-29/`. Esto no elimina las versiones anteriores del historial público de Git. El archivo web `src/data/newsletter-archive.ts` solo incorpora envíos confirmados con una URL pública comprobada; guardar una edición en `sent` no la publica en la web.
 
 ## Contrato editorial y visual de cada edición
 
@@ -14,16 +25,30 @@ El calendario de preparación comienza el **lunes 2 de noviembre de 2026** y con
 
 1. **Asunto y preheader**: asunto breve, específico y con promesa verificable; el preheader amplía la idea y no la repite. Prohibido usar «Newsletter quincenal · FECHA» como asunto principal.
 2. **Cabecera de marca**: «Lo que aprendo construyendo software», fecha discreta y una única identidad reconocible.
-3. **Titular editorial + apertura**: una idea o problema concreto del periodo, no un resumen administrativo de lo publicado; 60–100 palabras orientativas. Evitar «En las últimas dos semanas he publicado…».
-4. **Lectura destacada**: **un artículo** elegido por relevancia para esa tesis, no automáticamente por fecha; explicar qué problema resuelve y qué se lleva el lector. Un enlace/CTA principal descriptivo.
+3. **Titular editorial + apertura**: presentar pronto una decisión o problema que el lector reconozca y la utilidad del correo. Usar solo las palabras necesarias; unas 40–80 suelen bastar. Los casos hipotéticos deben entenderse como ejemplos, sin atribuir al autor experiencias no documentadas.
+4. **Lectura destacada**: **un artículo** elegido por relevancia para esa tesis, no automáticamente por fecha; empezar por qué podrá decidir o resolver el lector y después identificar la lectura. Un enlace/CTA principal breve, con una acción y un destino concretos. Evitar introducciones administrativas como «La lectura protagonista es…» y repetir el título completo en titular, resumen y CTA.
 5. **Para profundizar**: hasta **dos** artículos complementarios, con títulos legibles y resúmenes breves que expliquen por qué leerlos. Si hay más artículos, ofrecerlos en **Lecturas rápidas** con una línea cada uno; no repetir títulos ni descripciones.
 6. **Una idea para aplicar**: un consejo, comprobación, pequeña prueba o reflexión **sustentada** que pueda aplicarse sin salir del correo. No inventar aprendizajes personales del autor ni afirmar que se ha probado algo sin evidencia. Omitir si no hay valor comprobable.
-7. **Cierre con conversación**: una pregunta específica relacionada con la edición y una invitación natural a responder. No crear llamadas artificiales al engagement.
+7. **Cierre con conversación**: una pregunta específica sobre un caso concreto que el lector pueda recordar, con una invitación natural a responder. Facilitar una respuesta breve; evitar preguntas abstractas o varias preguntas encadenadas.
 8. **Firma y elementos legales**: identidad del autor, enlaces de privacidad y baja gestionados correctamente en Kit.
 
 Los próximos artículos de `src/content/drafts/posts/` **no forman parte del correo por defecto**: se conservan como propuestas internas y solo se anticipan tras aprobación expresa. La publicidad aprobada, si la hay, se indica inequívocamente como publicidad y no desplaza la lectura principal.
 
 **Cuando no haya publicaciones recientes**, no fabricar una lectura destacada: indicar la carencia en el borrador y proponer una edición autónoma basada en una idea contrastada, o recomendar posponer el envío. No incluir placeholders, instrucciones al agente, checklist ni notas internas en el correo final.
+
+### Novedades del sector
+
+En cada preparación, investigar si hay noticias de ingeniería de software relacionadas con la tesis y útiles para esta audiencia. Aplicar `research-sources` y seleccionar **hasta dos** para un bloque breve «Novedades del sector», después de las lecturas y antes de la idea aplicable. Cada noticia debe explicar **qué cambia, a quién afecta y por qué merece atención**, con versión, fecha y enlace directo a una fuente primaria abierta y comprobada. Los anuncios y changelogs son fuentes; las opiniones sobre su utilidad deben distinguirse de los hechos.
+
+Usar la misma ventana de 14 días y comprobar tanto la fecha del hecho como la de su anuncio. Cuando se prepare antes de la fecha de edición, verificar solo hechos ya ocurridos y registrar la fecha de corte real en las notas privadas. No presentar una preview como versión estable ni inferir que una actualización conviene a todos. Si no hay noticias pertinentes y verificables, omitir el bloque y registrar el motivo internamente; la cuota nunca justifica relleno ni noticias antiguas presentadas como recientes.
+
+Este bloque es distinto de los próximos contenidos del blog: los drafts siguen siendo propuestas internas salvo aprobación expresa. Mantener una sola tesis y la lectura principal; las noticias no convierten la edición en un resumen general de lanzamientos. Conservar el objetivo de extensión del cuerpo completo, recortando repeticiones antes de añadir secciones.
+
+En las notas privadas, registrar por noticia la afirmación, URL primaria, fecha del hecho/anuncio, versión, fecha de verificación y límites (por ejemplo, release notes leídas sin ejecutar la versión). Si faltan acceso o evidencias, dejar la noticia pendiente fuera del correo. El script local solo genera el inventario de publicaciones: la investigación externa corresponde al agente, no al generador ni al workflow de Actions.
+
+### Criterio de redacción
+
+Escribir para una persona que está resolviendo un problema: beneficio antes que catálogo de herramientas, párrafos completos y breves cuando la idea lo permita, y una llamada principal fácil de distinguir. La sección práctica debe poder usarse sin abrir enlaces. Como referencia de estas decisiones, consultar la [guía de escritura de newsletters de Kit](https://kit.com/resources/blog/how-to-write-an-email) cuando se revise el estilo; las restricciones y la voz del repositorio prevalecen sobre sus consejos promocionales.
 
 ### Reglas de legibilidad y diseño para Kit
 
@@ -44,6 +69,7 @@ Los próximos artículos de `src/content/drafts/posts/` **no forman parte del co
 - [ ] El correo aporta al menos una idea aprovechable sin clic o justifica expresamente su ausencia.
 - [ ] La jerarquía se entiende en móvil y los enlaces describen su destino.
 - [ ] Todos los artículos y afirmaciones están verificados; no hay experiencias personales inventadas.
+- [ ] Se investigaron novedades del sector; las seleccionadas cumplen el criterio de fechas, relevancia y fuentes primarias, o se registró internamente por qué se omite el bloque.
 - [ ] Ninguna nota interna, candidato no aprobado ni placeholder llega a Kit.
 - [ ] Se mantiene la revisión `Newsletter Curator → Astro Content Writer → Editorial Reviewer → autor`.
 
@@ -78,16 +104,16 @@ La automatización local opcional usa la API oficial, no credenciales del navega
 1. Comprueba que el plan de la cuenta es elegible para API y Broadcasts.
 2. Crea una API key V4 en Kit y guárdala como `KIT_API_KEY` en `.env` local ignorado por Git. No usar `API_SECRET`, `PUBLIC_*` ni copiar credenciales de Cloudinary.
 3. Configura `KIT_NEWSLETTER_SUBJECT`, `KIT_NEWSLETTER_PREVIEW_TEXT` y, opcionalmente, `KIT_EMAIL_TEMPLATE_ID` en `.env`. La API no permite aplicar las plantillas **Starting point**; si la plantilla habitual es de ese tipo, la creación por API no reproduce fielmente su editor y hay que usar una plantilla compatible/documentada.
-4. Completa primero la revisión de `Astro Content Writer` y `Editorial Reviewer`. Después, si el autor ha pedido un Broadcast de revisión, ejecuta `pnpm newsletter:kit -- --draft newsletter-draft.md --subject "Asunto" --preview "Texto de preview" --template-id ID`. El comando lista drafts existentes para evitar un asunto duplicado y crea el Broadcast con `send_at: null` y `public: false`. No programa ni envía. La aprobación del autor sigue siendo necesaria antes de cualquier programación o envío.
+4. Completa primero la revisión de `Astro Content Writer` y `Editorial Reviewer`. Después, si el autor ha pedido un Broadcast de revisión, ejecuta `pnpm newsletter:kit -- --draft newsletters/drafts/YYYY-MM-DD.md --subject "Asunto" --preview "Texto de preview" --template-id ID`. El comando lista drafts existentes para evitar un asunto duplicado y crea el Broadcast con `send_at: null` y `public: false`. No programa ni envía. La aprobación del autor sigue siendo necesaria antes de cualquier programación o envío.
 
 El endpoint de listado cubre drafts, programados e históricos y es paginado. El cliente de este repositorio consulta drafts antes de crear, pero ese control por asunto no elimina la posibilidad de una carrera si se ejecutan dos procesos simultáneamente. La llamada de creación es externa y no reversible automáticamente; usarla solo después de la aprobación editorial y del autor. La automatización no se ejecuta desde GitHub Actions.
 
 ## Preparación automática, aprobación manual
 
-- `pnpm newsletter:draft -- --date 2026-11-02`: muestra el borrador por consola.
-- `pnpm newsletter:draft -- --date 2026-11-02 --output newsletter-draft.md`: guarda Markdown editable.
-- `pnpm newsletter:kit -- --draft newsletter-draft.md --subject "Asunto" --preview "Preview" --template-id ID`: crea un Broadcast privado en estado draft desde el Markdown ya revisado; requiere `KIT_API_KEY` local, además de aprobación expresa para realizar esta escritura en Kit.
-- El workflow `newsletter-draft.yml` corre los lunes y **solo genera un artifact en las semanas pares respecto al ancla**, o por petición manual con `workflow_dispatch`. No usa credenciales de Kit ni envía correos. Los artifacts de un repositorio público no son un lugar adecuado para notas privadas o patrocinios confidenciales.
+- `pnpm newsletter:draft -- --date 2026-12-14`: crea `newsletters/drafts/2026-12-14.md` y las notas privadas externas de esa edición; muestra ambas rutas. Sin `--date`, usa la fecha actual de Madrid.
+- `--output RUTA.md` cambia el destino editorial y `--notes-output RUTA_PRIVADA.md` cambia el de las notas. El generador rechaza notas dentro del checkout, incluso mediante enlaces, y no sobrescribe ninguno de los dos archivos. Si ya existe una edición, continuar editándola.
+- `pnpm newsletter:kit -- --draft newsletters/drafts/2026-12-14.md --subject "Asunto" --preview "Preview" --template-id ID`: crea un Broadcast privado en estado draft desde el Markdown ya revisado; requiere `KIT_API_KEY` local, además de aprobación expresa para realizar esta escritura en Kit. Si se usa `KIT_NEWSLETTER_DRAFT` en `.env`, debe apuntar al archivo editorial de la edición correspondiente.
+- El workflow `newsletter-draft.yml` corre los lunes y **solo genera un artifact en las semanas pares respecto al ancla**, o por petición manual con `workflow_dispatch`. Genera los archivos en el directorio temporal del runner y sube **solo el andamiaje editorial fechado**, con retención de 14 días. Las notas quedan fuera del artifact y se pierden con el runner; no son un archivo de coordinación. No usa credenciales de Kit ni envía correos.
 - La generación usa las colecciones Markdown del repositorio, no la fecha de ficheros ni issues; comprueba fechas de los drafts y omite los borradores vencidos del avance.
 - Los artículos programados **no** implican compromiso de publicación. Hay que validar qué títulos se anticipan y nunca enlazar a un draft privado.
 

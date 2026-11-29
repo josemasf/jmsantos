@@ -11,7 +11,7 @@ fechas, series, imágenes y validaciones. Cargar solo el rol y las skills aplica
 | Agente                       | Objetivo                                                       | Archivo                                                |
 | ---------------------------- | -------------------------------------------------------------- | ------------------------------------------------------ |
 | Editorial Orchestrator        | Coordinar el flujo completo, generar e integrar una imagen en cada post nuevo, delegar fases y exigir revisión independiente sin publicar. | `.github/agents/editorial-orchestrator.agent.md` |
-| Newsletter Curator           | Preparar la newsletter quincenal a partir de publicaciones y calendario. | `.github/agents/newsletter-curator.agent.md` |
+| Newsletter Curator           | Preparar la newsletter quincenal con publicaciones, calendario y novedades del sector verificadas. | `.github/agents/newsletter-curator.agent.md` |
 | Editorial Planner            | Elegir temas, ordenar backlog y detectar duplicados.           | `.github/agents/editorial-planner.agent.md`            |
 | Technical Researcher         | Contrastar fuentes, versiones y ejemplos.                      | `.github/agents/technical-researcher.agent.md`         |
 | Astro Content Writer         | Redactar y actualizar artículos desde una ficha contrastada.   | `.github/agents/astro-content-writer.agent.md`         |
@@ -48,6 +48,8 @@ el orquestador debe identificar fases pendientes y no fingir que se ejecutaron.
 Ver [el contrato de fases](docs/editorial-workflow.md#orquestación-de-artículos).
 
 La newsletter sigue el circuito **Newsletter Curator → Astro Content Writer (validador redactor) → Editorial Reviewer → aprobación del autor**, documentado en `docs/newsletter.md`. El agente debe aplicar el **contrato editorial y visual**: asunto/preheader con valor, una lectura protagonista, secciones secundarias, idea aplicable y cierre conversacional; el generador automático solo produce un andamiaje pendiente de redacción. Los agents de VS Code no se ejecutan automáticamente desde GitHub Actions; ningún workflow puede aprobar o enviar campañas.
+
+Los borradores editoriales viven en `newsletters/drafts/` y los envíos confirmados en `newsletters/sent/`. Para preparar, revisar o archivar una edición, aplicar «Almacenamiento y fuente de verdad» de `docs/newsletter.md`: las notas internas se guardan fuera del repositorio público.
 
 ### Restricciones compartidas
 

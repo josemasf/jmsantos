@@ -23,12 +23,16 @@ jobs:
         id: cadence
         env:
           EVENT_NAME: ${{ github.event_name }}
+          EDITION_DATE: ${{ inputs.edition_date }}
         run: |
           node - <<'JS' >> "$GITHUB_OUTPUT"
           const format = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid", year: "numeric", month: "2-digit", day: "2-digit" });
           const date = format.format(new Date());
           const days = (Date.parse(date + "T00:00:00Z") - Date.parse("2026-11-02T00:00:00Z")) / 86400000;
           console.log("should_run=" + (process.env.EVENT_NAME === "workflow_dispatch" || (days >= 0 && days % 14 === 0)));
+          const editionDate = process.env.EDITION_DATE || date;
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(editionDate) || new Date(editionDate).toISOString().slice(0, 10) !== editionDate) throw new Error("Fecha de edición inválida");
+          console.log("edition_date=" + editionDate);
           JS
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         if: steps.cadence.outputs.should_run == 'true'
@@ -44,16 +48,14 @@ jobs:
       - name: Generar borrador (sin enviar)
         if: steps.cadence.outputs.should_run == 'true'
         env:
-          EDITION_DATE: ${{ inputs.edition_date }}
+          EDITION_DATE: ${{ steps.cadence.outputs.edition_date }}
         run: |
-          if [ -n "$EDITION_DATE" ]; then
-            pnpm newsletter:draft -- --date "$EDITION_DATE" --output newsletter-draft.md
-          else
-            pnpm newsletter:draft -- --output newsletter-draft.md
-          fi
+          pnpm newsletter:draft -- --date "$EDITION_DATE" \
+            --output "$RUNNER_TEMP/newsletter/drafts/$EDITION_DATE.md" \
+            --notes-output "$RUNNER_TEMP/newsletter-private/$EDITION_DATE.md"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: steps.cadence.outputs.should_run == 'true'
         with:
-          name: newsletter-pendiente-revision
-          path: newsletter-draft.md
+          name: newsletter-${{ steps.cadence.outputs.edition_date }}-pendiente-revision
+          path: ${{ runner.temp }}/newsletter/drafts/
           retention-days: 14
