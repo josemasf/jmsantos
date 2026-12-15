@@ -1,6 +1,7 @@
 ---
 title: "Cuando las reglas de testing son parte del problema"
 description: "Un caso real de refactorización de tests con agentes muestra cómo corregir reglas contradictorias sobre Vue Router, Pinia y MSW antes de migrar una suite."
+date: 2027-03-23
 tags: [testing, Vue, Vitest, MSW, IA, agentes]
 category: Testing
 contentType: original
