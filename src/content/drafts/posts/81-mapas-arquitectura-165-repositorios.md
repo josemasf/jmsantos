@@ -1,7 +1,7 @@
 ---
 title: "Cómo documentamos la arquitectura de 165 repositorios a partir del código"
 description: "Cómo usamos Copilot y Claude para crear mapas de arquitectura de cinco equipos, qué dejamos sin dibujar y cómo revisar las dependencias en cada PR."
-date: 2027-03-30
+date: 2026-12-22
 issue: 134
 contentType: original
 tags: [arquitectura, documentación, GitHub Copilot, Claude, IA]
