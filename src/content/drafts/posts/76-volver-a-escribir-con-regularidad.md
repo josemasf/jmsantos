@@ -1,40 +1,44 @@
 ---
-title: "Volver a escribir con regularidad: ordenar ideas y compartir lo aprendido"
-description: "Una reflexión sobre retomar la escritura técnica, poner en orden lo que uno aprende y compartirlo con la comunidad, junto a un repaso de los temas del blog."
+title: "Una sobremesa de Navidad para despedir 2026"
+description: "Este año volví a escribir con regularidad. Entre café y turrón, repaso lo que aprendí sobre frontend, equipos, IA y cuándo dejar un proyecto propio."
 date: 2026-12-29
 issue: 113
 tags: [escritura, comunidad, aprendizaje, desarrollo de software]
 category: Desarrollo profesional
 contentType: original
 image:
-  src: /images/blog/volver-a-escribir-con-regularidad/portada.webp
-  alt: Una persona ordena notas en un recorrido que conecta ideas de ingeniería con una pequeña comunidad de lectores.
-  width: 1536
-  height: 864
+  src: /images/blog/volver-a-escribir-con-regularidad/navidad-2026.webp
+  alt: Dos cafés, turrón, una libreta abierta y un portátil cerrado frente a la Mezquita de Córdoba al anochecer.
+  width: 1440
+  height: 810
 ---
 
-Volver a escribir con regularidad me está ayudando a ordenar cosas que tenía en la cabeza. Algunas eran ideas que llevaban tiempo dando vueltas; otras aparecieron al trabajar en un problema concreto y entender por qué una decisión funcionaba —o por qué no—. Ponerlas por escrito me obliga a darles una forma que pueda revisar, discutir y, con suerte, compartir.
+Querido lector, querida lectora:
 
-También espero que estos artículos estén siendo útiles e interesantes para quienes los leen. No tengo una forma fiable de saber cuánto ayuda cada texto, y no quiero atribuirme una respuesta que no he recibido. Sí sé qué me mueve a seguir: dentro de mis posibilidades, me gustaría aportar algo a una comunidad de la que también aprendo.
+Si has llegado hasta aquí buscando una solución rápida a un problema de Vue, hoy lo llevas regular. Estamos a 29 de diciembre, todavía queda turrón y me apetecía sentarme un rato contigo a alargar la sobremesa cuando ya hay alguien de pie, con el abrigo puesto y las llaves en la mano, que lleva veinte minutos diciendo que se va.
 
-## Una libreta pública de problemas y aprendizajes
+Este año he vuelto a escribir con cierta regularidad y quería darte las gracias por leerme. A mí me está viniendo bastante bien. Tengo la cabeza llena de cosas que, mientras están ahí dentro, sé explicar perfectamente. Luego abro el editor, escribo «esto depende» y resulta que me quedan mil palabras por delante para explicar de qué demonios depende.
 
-Al mirar lo publicado hasta ahora, veo que el blog ha ido reuniendo preguntas de varias partes del trabajo de construir software. Hemos hablado de arquitectura frontend, componentes, microfrontends y de [cómo evolucionar un sistema sin convertir cada cambio en una reescritura](/blog/evolucionar-arquitectura-sin-reescribir-sistema/).
+En marzo, por ejemplo, me dio por escribir sobre [cuándo usar un alert, un banner o un snackbar](/blog/alert-banner-snackbar-decision/). Imagínate que acabas de rellenar un formulario larguísimo, pulsas guardar y, justo cuando apartas la vista, aparece un mensajito que desaparece a los pocos segundos. ¿Se ha guardado? ¿Ha fallado? ¿Le doy otra vez? A mí me resulta mucho más fácil explicarte por qué elegiría un componente u otro si empiezo por ponerte en ese aprieto.
 
-También hemos recorrido distintas formas de cuidar la calidad: [pruebas rápidas con Vitest](/blog/tests-rapidos-vitest-principios-first/), [MSW para desarrollo y tests](/blog/msw-vue-mocks-api-desarrollo-tests/), pruebas de extremo a extremo, accesibilidad, análisis estático y cómo investigar una suite lenta. En todos esos temas vuelve una misma inquietud: elegir herramientas y comprobaciones que ayuden a tomar decisiones, en lugar de perseguir una cifra o una receta.
+En abril me metí con [los tests rápidos en Vitest](/blog/tests-rapidos-vitest-principios-first/). Aquí tengo una unidad de medida que difícilmente verás en un informe de integración continua. Si lanzo los tests y me da tiempo a levantarme a por un café, ¿cuántas veces crees que voy a ejecutarlos a lo largo de la mañana? También tengo un límite con el café.
 
-Otra línea ha sido el trabajo en equipo: desde [la salud de un equipo de producto](/blog/checklist-salud-equipo-producto/) hasta [la documentación viva](/blog/documentacion-viva-astro-starlight-equipo/), los runbooks y las decisiones sobre cómo mantener o cerrar un proyecto. Son asuntos menos ligados a una librería concreta, pero influyen cada día en cómo colaboramos y en qué somos capaces de entregar.
+## Y tú, ¿qué tal llevas lo de la web de las películas?
 
-Más recientemente he escrito sobre inteligencia artificial y agentes aplicados al desarrollo: cómo preparar el problema, convertir decisiones en trabajo verificable, diseñar feedback y mantener el control sobre lo que delegamos. La [serie sobre el ciclo de desarrollo con agentes](/blog/ciclo-desarrollo-ia-chatgpt-codex-agentes/) reúne buena parte de ese recorrido. La pregunta que me interesa no es solo qué puede generar una herramienta, sino cómo hacer que ese trabajo encaje en un proceso de ingeniería que podamos entender y revisar.
+En toda sobremesa que se precie acaba saliendo algún proyecto por el que te preguntan justo cuando has decidido dejarlo. En agosto conté [por qué iba a cerrar Qué Veo Ahora](/blog/cuando-cerrar-proyecto-web-servicio-producto/), una web que hice para ayudar a elegir qué ver. Llegó a ser un pequeño servicio y me costaba mucho ver cómo convertirlo en un producto por el que alguien estuviera dispuesto a pagar. Podía seguir añadiéndole funcionalidades durante meses. Ideas para echarle más horas a un proyecto propio tengo para aburrir. Lo que necesitaba explicarme era por qué merecía la pena dedicárselas.
 
-## Escribir también sirve para pensar
+En septiembre, después de colaborar con otro equipo, escribí sobre [qué entiendo por un equipo sano](/blog/equipo-sano-no-es-equipo-sin-problemas/). Si algo me gustaría poder hacer en cualquier equipo es decir «creo que nos estamos equivocando» cuando aún estamos a tiempo de cambiar de opinión. En la cena de Nochebuena, con el cuñado que lleva el cuchillo de cortar el jamón, ya valoraría el momento.
 
-Preparar un artículo no siempre confirma la primera intuición. A veces obliga a separar lo que he observado de lo que solo supongo, buscar fuentes para una afirmación o reconocer que una explicación necesita más matices. Ese trabajo ya me resulta valioso antes de que el texto llegue a otra persona.
+Y sí, también acabó saliendo la inteligencia artificial. En octubre escribí sobre [cómo pedirle a un agente que reproduzca un fallo antes de arreglarlo](/blog/bugs-agentes-reproducir-antes-teorizar/). Tengo bastante interés en que me enseñe cómo falla algo antes de que me explique, con una seguridad que ya quisiera yo para mí, que lo ha solucionado.
 
-Compartirlo añade otra posibilidad: que una experiencia o una idea le ahorre a alguien parte del camino, le dé un punto de partida o abra una conversación. No todos los artículos tendrán el mismo alcance y no todos interesarán a las mismas personas. Me basta con que cada uno intente explicar algo con claridad y honestidad.
+## Que se enfría el café
 
-Por eso quiero seguir escribiendo con cierta regularidad, sin convertir el calendario en una obligación de publicar cualquier cosa. La cadencia ayuda a reservar tiempo y a terminar ideas; el criterio sigue estando en elegir problemas que merecen ser explicados y hacerlo sin fingir certezas ni experiencias que no tengo.
+Espero que alguna de estas historias te haya servido para resolver un problema o, al menos, para empezar una buena conversación con tu equipo. He aprendido mucho leyendo a gente que un buen día se sentó a contar cómo había resuelto un problema. Me hace ilusión aportar mi granito de arena y quiero seguir haciéndolo en 2027.
 
-Si has leído alguno de estos artículos, me gustaría saber qué temas te han resultado más útiles o qué preguntas te gustaría que explorase. Esa conversación también puede ayudarme a decidir qué merece convertirse en el siguiente texto.
+Si pudiéramos alargar un poquito más esta sobremesa, me gustaría preguntarte qué tema se me ha quedado a medias. ¿En qué artículo te quedaste con ganas de pedirme un ejemplo de cómo lo hago yo?
 
-Gracias por acompañarme en este camino. Os deseo a todos un feliz año nuevo y que venga lleno de buenos proyectos, aprendizajes y momentos para compartir.
+Ahora sí, te dejo ir, que llevas un rato con el abrigo puesto.
+
+¡Felices fiestas y feliz 2027!
+
+José María
