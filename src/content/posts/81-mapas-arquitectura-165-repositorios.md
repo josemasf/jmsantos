@@ -47,7 +47,7 @@ Uno de los equipos tenía 48 repositorios. En su pizarra de Confluence agrupamos
 
 Cada equipo tiene además una ficha por repositorio en una tabla, con su función y el enlace a la pull request. Conservamos las relaciones en Mermaid para poder reutilizarlas en Markdown. En la vista general agrupamos por dominios y dejamos a la vista las dependencias entre equipos. Quien necesite bajar al detalle tiene las cinco pizarras incrustadas.
 
-Al verlo todo junto descubrimos también que cada equipo tenía su propio procesador de *outbox* para hacer la misma tarea. Antes de plantearme compartir código, me gustaría comparar cómo resuelve cada uno los fallos al publicar un evento. Ahora sé dónde están las cinco implementaciones.
+Al verlo todo junto descubrimos también que cada equipo tenía su propio procesador de _outbox_ para hacer la misma tarea. Antes de plantearme compartir código, me gustaría comparar cómo resuelve cada uno los fallos al publicar un evento. Ahora sé dónde están las cinco implementaciones.
 
 ## La siguiente pull request
 
