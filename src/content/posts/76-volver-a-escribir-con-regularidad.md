@@ -7,10 +7,10 @@ tags: [escritura, comunidad, aprendizaje, desarrollo de software]
 category: Desarrollo profesional
 contentType: original
 image:
-  src: /images/blog/volver-a-escribir-con-regularidad/navidad-2026.webp
-  alt: Dos cafés, turrón, una libreta abierta y un portátil cerrado frente a la Mezquita de Córdoba al anochecer.
-  width: 1440
-  height: 810
+  src: /images/blog/volver-a-escribir-con-regularidad/navidad-2026-ilustracion.webp
+  alt: Ilustración a lápiz de una libreta abierta, dos cafés, turrón y un portátil cerrado, con un arco cordobés esbozado al fondo.
+  width: 1536
+  height: 864
 ---
 
 Querido lector, querida lectora:
