@@ -52,7 +52,7 @@ export async function checkContent({
   for (const folder of ["posts", "drafts/posts"]) {
     const directory = join(rootDirectory, "src/content", folder);
     for (const path of await findMarkdownFiles(directory)) {
-      const name = relative(rootDirectory, path);
+      const name = relative(rootDirectory, path).replaceAll("\\", "/");
       try {
         const { data, body } = parsePostDocument(
           await readFile(path, "utf8"),
@@ -214,7 +214,7 @@ export async function checkBuiltBlogLinks(rootDirectory = root) {
           await access(target);
         } catch {
           errors.push(
-            `${relative(directory, path)}: enlace roto: ${url.pathname}`,
+            `${relative(directory, path).replaceAll("\\", "/")}: enlace roto: ${url.pathname}`,
           );
         }
       }

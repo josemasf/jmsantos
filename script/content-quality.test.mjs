@@ -14,7 +14,18 @@ import { optimizeBlogImage } from "./optimize-blog-image.mjs";
 
 async function fixture(t) {
   const rootDirectory = await mkdtemp(join(tmpdir(), "blog-content-"));
-  t.after(() => rm(rootDirectory, { recursive: true, force: true }));
+  t.after(async () => {
+    sharp.cache(false);
+    for (let attempt = 0; attempt < 10; attempt++) {
+      try {
+        await rm(rootDirectory, { recursive: true, force: true });
+        return;
+      } catch (error) {
+        if (error.code !== "EBUSY" || attempt === 9) throw error;
+        await new Promise((resolve) => setTimeout(resolve, 100));
+      }
+    }
+  });
   return rootDirectory;
 }
 
